@@ -181,7 +181,7 @@ export default function Sidebar() {
             </div>
             <div className="overflow-hidden">
               <h4 className="text-sm font-bold text-slate-800 truncate">{user.name}</h4>
-              <p className="text-[11px] text-slate-400 capitalize">{user.role} Rep</p>
+              <p className="text-[11px] text-slate-400 capitalize">{user.role === 'installation' ? 'Installation' : user.role} Rep</p>
             </div>
           </Link>
         )}

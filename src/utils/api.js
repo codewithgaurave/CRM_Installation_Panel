@@ -67,8 +67,8 @@ export const authAPI = {
       body: { email, password },
     });
     if (res.token && res.data?.user) {
-      if (res.data.user.role !== 'installation') {
-        throw new Error('Access denied. This portal is for installers only.');
+      if (!['installation', 'superAdmin', 'admin'].includes(res.data.user.role)) {
+        throw new Error('Access denied. This portal is for installers and administrators.');
       }
       setAuthToken(res.token);
       setStoredUser(res.data.user);
